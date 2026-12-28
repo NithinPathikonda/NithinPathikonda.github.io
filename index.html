@@ -50,7 +50,7 @@
   </script>
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="css/style.css?v=4.0">
+  <link rel="stylesheet" href="css/style.css?v=4.1">
   <style>
     .kanso-modal.open {
       display: flex !important;
@@ -533,38 +533,39 @@
       </div>
 
       <div class="projects-grid">
-        <!-- Project 1: Kanso (簡素) -->
+        <!-- Project 1: Rewove (formerly Kanso; ids keep the old name so shared links still work) -->
         <div class="project-card" id="kanso-showcase">
-          <div class="project-image-banner banner-kanso" onclick="openKansoModal()" style="cursor: pointer;" title="Click to view interactive UI/UX preview">
-            <div class="project-category-badge">Mobile Product &amp; Behavioral Design</div>
-            <img src="assets/kanso/routines.png" alt="Kanso iPhone Preview" class="banner-phone-preview">
-            <div class="kanso-banner-pill"><i class="fa-solid fa-expand"></i> Explore UI/UX</div>
+          <div class="project-image-banner banner-kanso" onclick="openKansoModal()" style="cursor: pointer;" title="Click to view app screenshots">
+            <div class="project-category-badge">Mobile App &middot; Live on Google Play</div>
+            <img src="assets/rewove/routines.jpg" alt="Rewove routines screen" class="banner-phone-preview">
+            <div class="kanso-banner-pill"><i class="fa-solid fa-expand"></i> View screenshots</div>
           </div>
           <div class="project-content">
             <div class="project-header">
-              <h3 class="project-title">Kanso (簡素) – Minimalist iOS Habit Tracker &amp; Matrix Engine</h3>
+              <h3 class="project-title">Rewove – Habit Tracker &amp; Focus Timer</h3>
               <div class="project-links">
-                <span class="badge-internal"><i class="fa-solid fa-lock"></i> Proprietary iOS App</span>
-                <button type="button" class="btn-preview-link" onclick="openKansoModal()" title="View UI/UX Screenshots">
-                  <i class="fa-solid fa-mobile-screen"></i> UI/UX Showcase
+                <a href="https://play.google.com/store/apps/details?id=com.kanso.habits" target="_blank" rel="noopener" class="icon-link" title="Get Rewove on Google Play" aria-label="Get Rewove on Google Play">
+                  <i class="fa-brands fa-google-play"></i>
+                </a>
+                <button type="button" class="btn-preview-link" onclick="openKansoModal()" title="View app screenshots">
+                  <i class="fa-solid fa-mobile-screen"></i> Screenshots
                 </button>
               </div>
             </div>
             <p class="project-description">
-              Offline-first iOS habit tracker built with React Native, TypeScript, and Hermes bytecode, rooted in Kyoto Zen aesthetics and James Clear’s <em>Atomic Habits</em>. Eliminates streak anxiety and gamification traps with an intuitive 4x4 visual momentum matrix, "Never Miss Twice" behavioral recovery psychology, native CoreHaptics tactile feedback, and pure OLED black power optimization.
+              Offline-first habit tracker and focus timer (formerly Kanso), built with React Native, Expo and TypeScript around the "Never Miss Twice" rule from <em>Atomic Habits</em>: one missed day is forgiven, two in a row is not. It works without an account, with optional cloud backup and sync on Supabase.
             </p>
             <div class="project-highlights">
-              <div><i class="fa-solid fa-check text-green"></i> <strong>Behavioral Psychology:</strong> "Never Miss Twice" reset mechanics eliminating streak fatigue</div>
-              <div><i class="fa-solid fa-check text-green"></i> <strong>100% Offline &amp; Private:</strong> Sandboxed local storage with zero analytics or cloud gates</div>
+              <div><i class="fa-solid fa-check text-green"></i> <strong>Never Miss Twice:</strong> Grace shields protect a streak after one missed day</div>
+              <div><i class="fa-solid fa-check text-green"></i> <strong>Private by Design:</strong> Works offline with no ads or trackers; cloud sync is opt-in</div>
             </div>
             <div class="project-tags">
               <span>React Native</span>
-              <span>TypeScript</span>
-              <span>iOS Native</span>
               <span>Expo</span>
-              <span>Hermes Engine</span>
-              <span>CoreHaptics</span>
-              <span>Kyoto Zen OLED</span>
+              <span>TypeScript</span>
+              <span>Supabase</span>
+              <span>PostgreSQL RLS</span>
+              <span>Android Widgets</span>
             </div>
           </div>
         </div>
@@ -618,19 +619,18 @@
               </div>
             </div>
             <p class="project-description">
-              Open-source Model Context Protocol (MCP) server enabling autonomous LLM agents to safely inspect database schemas and execute validated SQL queries via STDIO and SSE transports. Implements strict Pydantic runtime schema validation, read-only safety guardrails, and query execution logging to prevent prompt injection.
+              Open-source Model Context Protocol (MCP) server enabling autonomous LLM agents to safely inspect database schemas and run validated, read-only SQL queries over STDIO. Implements strict Pydantic runtime schema validation, read-only safety guardrails, and query execution logging to prevent prompt injection.
             </p>
             <div class="project-highlights">
-              <div><i class="fa-solid fa-check text-green"></i> <strong>Zero-Trust Guardrails:</strong> AST validation against mutations &amp; injections</div>
-              <div><i class="fa-solid fa-check text-green"></i> <strong>Dual Transports:</strong> Production-ready STDIO and Server-Sent Events (SSE)</div>
+              <div><i class="fa-solid fa-check text-green"></i> <strong>Zero-Trust Guardrails:</strong> Blocks stacked queries, non-SELECT statements and mutation keywords</div>
+              <div><i class="fa-solid fa-check text-green"></i> <strong>Bounded Results:</strong> Output is capped at 100 rows, with a web playground for testing</div>
             </div>
             <div class="project-tags">
               <span>Python</span>
-              <span>FastMCP</span>
+              <span>FastAPI</span>
               <span>Model Context Protocol</span>
               <span>SQLite</span>
               <span>Pydantic</span>
-              <span>Asyncio</span>
             </div>
           </div>
         </div>
@@ -942,15 +942,15 @@
     </div>
   </section>
 
-  <!-- Kanso iOS App Showcase Lightbox Modal -->
-  <div id="kansoModal" class="kanso-modal" onclick="handleKansoModalBackdrop(event)" role="dialog" aria-modal="true" aria-label="Kanso iOS App Showcase">
+  <!-- Rewove App Showcase Lightbox Modal -->
+  <div id="kansoModal" class="kanso-modal" onclick="handleKansoModalBackdrop(event)" role="dialog" aria-modal="true" aria-label="Rewove app screenshots">
     <div class="kanso-modal-dialog">
       <div class="kanso-modal-header">
         <div class="kanso-modal-title-box">
-          <span class="kanso-kanji">簡素</span>
+          <img src="assets/rewove/icon.png" alt="" class="rewove-app-icon">
           <div>
-            <h3 class="kanso-modal-title">Kanso (簡素) — Native iOS App</h3>
-            <p class="kanso-modal-subtitle">Kyoto Zen Minimalist Habit Tracker • Physical Super Retina OLED</p>
+            <h3 class="kanso-modal-title">Rewove</h3>
+            <p class="kanso-modal-subtitle">Habit tracker and focus timer, live on Google Play</p>
           </div>
         </div>
         <button class="kanso-modal-close" onclick="closeKansoModal()" title="Close (Esc)">&times;</button>
@@ -962,31 +962,34 @@
           <i class="fa-solid fa-check-circle"></i> 1. Routines
         </button>
         <button class="kanso-tab" id="kansoTab1" onclick="switchKansoSlide(1)">
-          <i class="fa-solid fa-calendar-days"></i> 2. 4×4 Matrix
+          <i class="fa-solid fa-calendar-days"></i> 2. Matrix
         </button>
         <button class="kanso-tab" id="kansoTab2" onclick="switchKansoSlide(2)">
           <i class="fa-solid fa-chart-line"></i> 3. Analytics
         </button>
         <button class="kanso-tab" id="kansoTab3" onclick="switchKansoSlide(3)">
-          <i class="fa-solid fa-table-cells-large"></i> 4. Widgets
+          <i class="fa-solid fa-stopwatch"></i> 4. Focus
+        </button>
+        <button class="kanso-tab" id="kansoTab4" onclick="switchKansoSlide(4)">
+          <i class="fa-solid fa-table-cells-large"></i> 5. Widgets
         </button>
       </div>
 
       <!-- Device Display Stage -->
       <div class="kanso-stage">
         <div class="kanso-phone-frame">
-          <img id="kansoSlideImg" src="assets/kanso/routines.png" alt="Kanso iOS Screen" class="kanso-phone-screen">
+          <img id="kansoSlideImg" src="assets/rewove/routines.jpg" alt="Rewove app screen" class="kanso-phone-screen">
         </div>
         <div class="kanso-caption-card">
-          <div class="kanso-caption-badge" id="kansoSlideBadge">Kyoto Zen Habit Cards</div>
-          <h4 class="kanso-caption-heading" id="kansoSlideTitle">Frictionless Daily Check-in &amp; Golden Resets</h4>
+          <div class="kanso-caption-badge" id="kansoSlideBadge">Daily Routines</div>
+          <h4 class="kanso-caption-heading" id="kansoSlideTitle">Miss a Day, Keep Your Streak</h4>
           <p class="kanso-caption-text" id="kansoSlideDesc">
-            Eliminates streak shame using James Clear's "Never Miss Twice" rule. Features 2-minute golden reset cards with Stoic &amp; Zen wisdom to instantly reignite flow after an off day.
+            Miss one day and a grace shield keeps your streak alive. Miss two in a row and it resets. The rule comes from Atomic Habits, and it takes the guilt out of an off day.
           </p>
           <ul class="kanso-caption-bullets" id="kansoSlideBullets">
-            <li><i class="fa-solid fa-circle-check"></i> Pure #000000 OLED black theme turning pixels off and saving display battery</li>
-            <li><i class="fa-solid fa-circle-check"></i> 1.2px hairline borders and native iOS CoreHaptics tactile feedback</li>
-            <li><i class="fa-solid fa-circle-check"></i> Dynamic weekly momentum strip anchored to current date</li>
+            <li><i class="fa-solid fa-circle-check"></i> One-tap check-ins, plus a weekly strip to correct past days</li>
+            <li><i class="fa-solid fa-circle-check"></i> Priorities on a list or a four-quadrant Eisenhower matrix</li>
+            <li><i class="fa-solid fa-circle-check"></i> Works fully offline, with no account needed</li>
           </ul>
         </div>
       </div>
@@ -1011,7 +1014,7 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="js/main.js?v=4.0"></script>
+  <script src="js/main.js?v=4.1"></script>
 </body>
 </html>
 

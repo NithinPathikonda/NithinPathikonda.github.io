@@ -1716,7 +1716,7 @@ ul {
 }
 
 /* --------------------------------------------------------------------------
-   KANSO UI/UX SHOWCASE & LIGHTBOX MODAL
+   REWOVE (FORMERLY KANSO) SHOWCASE & LIGHTBOX MODAL
    -------------------------------------------------------------------------- */
 .banner-kanso {
   background: linear-gradient(135deg, #09090b 0%, #141416 50%, #000000 100%);
@@ -1808,6 +1808,7 @@ ul {
 }
 
 .kanso-modal-dialog {
+  margin: auto; /* keeps the header reachable when the dialog is taller than the screen */
   background: #0a0a0c;
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 24px;
@@ -1840,17 +1841,11 @@ ul {
   gap: 14px;
 }
 
-.kanso-kanji {
-  font-size: 1.8rem;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 12px;
+.rewove-app-icon {
   width: 48px;
   height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
 }
 
 .kanso-modal-title {

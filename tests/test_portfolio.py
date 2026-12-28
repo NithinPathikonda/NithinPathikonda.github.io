@@ -2,7 +2,7 @@
 """
 Unit Test Suite for Portfolio Website
 Validates HTML structure, navigation anchor validity, URL sanitization logic,
-Kanso showcase modal components, static assets, and OpenGraph metadata.
+Rewove showcase modal components, static assets, and OpenGraph metadata.
 """
 
 import os
@@ -93,7 +93,7 @@ class TestPortfolioWebsite(unittest.TestCase):
             )
 
     def test_kanso_modal_elements_exist(self):
-        """Validate that all interactive Kanso showcase lightbox modal IDs exist."""
+        """Validate that all interactive Rewove showcase lightbox modal IDs exist."""
         required_modal_ids = [
             "kansoModal",
             "kansoSlideImg",
@@ -104,13 +104,14 @@ class TestPortfolioWebsite(unittest.TestCase):
             "kansoTab0",
             "kansoTab1",
             "kansoTab2",
-            "kansoTab3"
+            "kansoTab3",
+            "kansoTab4"
         ]
         for modal_id in required_modal_ids:
             self.assertIn(
                 modal_id,
                 self.collector.ids,
-                f"Missing Kanso modal element id='{modal_id}' in index.html"
+                f"Missing Rewove modal element id='{modal_id}' in index.html"
             )
 
     def test_url_sanitizer_in_head(self):
@@ -135,12 +136,13 @@ class TestPortfolioWebsite(unittest.TestCase):
         self.assertIn("window.openKansoModal = openKansoModal", js_content)
         self.assertIn("window.closeKansoModal = closeKansoModal", js_content)
 
-        # Verify all 4 mockups are registered
+        # Verify all 5 mockups are registered
         expected_mockups = [
-            "assets/kanso/routines.png",
-            "assets/kanso/matrix.png",
-            "assets/kanso/analytics.png",
-            "assets/kanso/widgets.png"
+            "assets/rewove/routines.jpg",
+            "assets/rewove/matrix.jpg",
+            "assets/rewove/analytics.jpg",
+            "assets/rewove/focus.jpg",
+            "assets/rewove/widgets.jpg"
         ]
         for mockup in expected_mockups:
             self.assertIn(mockup, js_content, f"Mockup '{mockup}' missing from kansoSlides in js/main.js")
@@ -148,11 +150,13 @@ class TestPortfolioWebsite(unittest.TestCase):
     def test_static_assets_exist_and_non_empty(self):
         """Ensure all required images and assets exist on disk and have non-zero file sizes."""
         required_assets = [
-            "assets/kanso/routines.png",
-            "assets/kanso/matrix.png",
-            "assets/kanso/analytics.png",
-            "assets/kanso/widgets.png",
-            "assets/kanso-preview.jpg",
+            "assets/rewove/routines.jpg",
+            "assets/rewove/matrix.jpg",
+            "assets/rewove/analytics.jpg",
+            "assets/rewove/focus.jpg",
+            "assets/rewove/widgets.jpg",
+            "assets/rewove/icon.png",
+            "assets/rewove-preview.jpg",
             "assets/og-preview.jpg",
             "favicon.ico",
             "assets/favicon.png",
@@ -171,7 +175,7 @@ class TestPortfolioWebsite(unittest.TestCase):
         self.assertIn("og:title", kanso_html)
         self.assertIn("og:image", kanso_html)
         self.assertIn("http-equiv=\"refresh\"", kanso_html)
-        self.assertIn("kanso-preview.jpg", kanso_html)
+        self.assertIn("rewove-preview.jpg", kanso_html)
         self.assertIn("window.location.replace", kanso_html)
 
     def test_blog_what_are_embeddings(self):

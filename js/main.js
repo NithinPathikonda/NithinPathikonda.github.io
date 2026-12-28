@@ -226,51 +226,62 @@ function handleFormSubmit(event) {
 }
 
 /* --------------------------------------------------------------------------
-   KANSO UI/UX SHOWCASE MODAL CONTROLLER
+   REWOVE (FORMERLY KANSO) SHOWCASE MODAL CONTROLLER
    -------------------------------------------------------------------------- */
 const kansoSlides = [
   {
-    img: 'assets/kanso/routines.png',
-    badge: 'Kyoto Zen Habit Cards',
-    title: 'Frictionless Daily Check-in & Golden Resets',
-    desc: 'Eliminates streak shame using James Clear\'s "Never Miss Twice" psychology. Features 2-minute golden reset cards with Stoic & Zen wisdom to instantly reignite flow after an off day.',
+    img: 'assets/rewove/routines.jpg',
+    badge: 'Daily Routines',
+    title: 'Miss a Day, Keep Your Streak',
+    desc: 'Miss one day and a grace shield keeps your streak alive. Miss two in a row and it resets. The rule comes from Atomic Habits, and it takes the guilt out of an off day.',
     bullets: [
-      'Pure #000000 OLED black theme turning pixels physically off and saving battery',
-      '1.2px hairline borders with native iOS CoreHaptics tactile feedback',
-      'Dynamic weekly momentum strip anchored to current date with real-time status'
+      'One-tap check-ins, plus a weekly strip to correct past days',
+      'Priorities on a list or a four-quadrant Eisenhower matrix',
+      'Works fully offline, with no account needed'
     ]
   },
   {
-    img: 'assets/kanso/matrix.png',
+    img: 'assets/rewove/matrix.jpg',
     badge: 'Never Miss Twice Calendar',
-    title: '4×4 Visual Momentum Grid & Recovery States',
-    desc: 'A glanceable, psychological adherence grid replacing arbitrary streak counters. Distinct visual indicators distinguish normal flow, 1-day pause, 2-day recovery, and critical delay warnings.',
+    title: 'Your Whole Month at a Glance',
+    desc: 'A calendar of dots shows which days were done, which were saved by a shield, and which were missed.',
     bullets: [
-      'Four distinct color states: All Done (White), Partial, 1-Day Pause (Yellow), 2d Reset',
-      'Early warning detection: Dotted ring (3d Warning) & Solid ring (4d+ Critical)',
-      'Sub-segmented filtering: Switch between Month, Year Matrix, and Individual Routines'
+      'Week, month and year views',
+      'Filter by a single routine',
+      'Tap a day to see what was completed and the time focused'
     ]
   },
   {
-    img: 'assets/kanso/analytics.png',
-    badge: 'Stock-Style Velocity Engine',
-    title: 'Composite Habit Index & Bullish Momentum',
-    desc: 'Visualizes habit formation as an investment portfolio. Stock-market trendline charts show whether your daily consistency is trending bullish, stabilizing, or facing resistance.',
+    img: 'assets/rewove/analytics.jpg',
+    badge: 'Analytics',
+    title: 'See What Is Really Working',
+    desc: 'A 30-day consistency ring and per-routine history show how each habit is going, including how often you bounce back after a miss.',
     bullets: [
-      'Smooth SVG Bézier curve with animated glowing momentum gradient',
-      'Peak, Dip, and Average velocity metrics calculated over 1W, 1M, and 1Y horizons',
-      'Zero external charting libraries; lightweight custom SVG math rendered via Hermes'
+      'Bounce-back rate after missed days',
+      '14-day dot chain for every routine',
+      'Charts drawn with react-native-svg, with no charting library'
     ]
   },
   {
-    img: 'assets/kanso/widgets.png',
-    badge: 'iOS Widget Studio',
-    title: 'Glanceable Native iOS Home Screen Widgets',
-    desc: 'Designed for iOS home launchers in Medium (4×2), Small (2×2 Spotlight), and Large (4×4 Matrix) form factors, keeping habits top-of-mind without opening the app.',
+    img: 'assets/rewove/focus.jpg',
+    badge: 'Focus Timer',
+    title: 'Calm, Timed Focus Sessions',
+    desc: 'Pomodoro-style sessions with a guided breathing rhythm and ambient sound, linked to the routine you are working on.',
     bullets: [
-      'Medium 4×2: Top priority routines with one-tap completion status',
-      'Small 2×2 Spotlight: Habit spotlight with 7-day past rhythm dots',
-      'Large 4×4 Matrix: Full monthly Never Miss Twice matrix on your iPhone home screen'
+      'Presets, plus hour targets such as 10h, 50h or 100h',
+      'Lock in pins the app to the screen on Android',
+      'Optional Do Not Disturb while a session runs on Android'
+    ]
+  },
+  {
+    img: 'assets/rewove/widgets.jpg',
+    badge: 'Home Screen Widgets',
+    title: 'Check In From Your Home Screen',
+    desc: 'See today\'s routines and check them off without opening the app.',
+    bullets: [
+      'Today widget with one-tap check-in',
+      'Spotlight widget for a single routine and its recent days',
+      'Android widgets built as a local native Expo module'
     ]
   }
 ];
@@ -354,7 +365,7 @@ function switchKansoSlide(index) {
       .join('');
   }
 
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < kansoSlides.length; i++) {
     const tab = document.getElementById(`kansoTab${i}`);
     if (tab) {
       if (i === index) {
