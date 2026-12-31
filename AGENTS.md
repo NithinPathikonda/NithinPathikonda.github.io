@@ -8,4 +8,4 @@
   - All Rewove modal logic (`openKansoModal`, `closeKansoModal`, `switchKansoSlide`, `handleKansoModalBackdrop`) lives in `js/main.js` and is exposed on `window`. Do not duplicate modal listeners inline in `index.html`.
   - Bump `?v=X.Y` query versions on `style.css` and `main.js` in `index.html` when updating frontend assets to bust CDN/browser caches.
   - `kanso/index.html` provides LinkedIn-friendly OpenGraph tags and redirects to `https://nithinpathikonda.github.io/?project=kanso#kanso-showcase`.
-- **Verification:** Run `python3 tests/test_portfolio.py` (10 tests) before committing/pushing to `origin main`.
+- **Verification:** Run `python3 tests/test_portfolio.py` (11 tests) before committing/pushing to `origin main`.

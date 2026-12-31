@@ -15,7 +15,7 @@
      - Cloud Native, Container Orchestration & DevOps
    - **Technical Skills Matrix**: Tagged chips across Languages, Backend, AI/Agents, Cloud/DevOps, Databases, and MLOps.
    - **Work Experience Timeline**: Hewlett Packard Enterprise SDE 1 and Intern roles with verified metrics (100K+ daily executions, sub-50ms latency, 99.2% reliability, 15+ hrs/week toil eliminated).
-   - **Featured Projects & Case Studies**: Tom Scott-inspired case study structure (Problem -> Solution -> Impact -> Badges -> Links) featuring `Relentless Interviewer`, `Build Vocab`, `Pro_resume`, `MCP Data Bridge`, `Enterprise Dgraph Knowledge Graph`, and `ITSM Classifier`.
+   - **Featured Projects & Case Studies**: Tom Scott-inspired case study structure (Problem -> Solution -> Impact -> Badges -> Links) featuring `Tomato AI Platform`, `Relentless Interviewer`, `Build Vocab`, `Pro_resume`, `MCP Data Bridge`, `Enterprise Dgraph Knowledge Graph`, and `ITSM Classifier`.
    - **Academic Honors**: JSS Science & Technology University (BE ISE, GPA: 9.60 / 10.0, Ranked Top 3 in Department).
    - **Interactive Reach Out**: One-click email copy, social media pills, and an instant message drawer.
 

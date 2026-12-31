@@ -92,6 +92,16 @@ class TestPortfolioWebsite(unittest.TestCase):
                 f"Broken navigation link: anchor '#{target_id}' has no matching element id"
             )
 
+    def test_local_page_links_resolve(self):
+        """Ensure links to local pages point to real files, and any #fragment exists in that page."""
+        hrefs = re.findall(r'<a [^>]*href="([^"#:]+\.html)(?:#([^"]*))?"', self.index_html)
+        self.assertTrue(hrefs, "index.html should link to at least one local page")
+        for page, fragment in hrefs:
+            path = PORTFOLIO_DIR / page
+            self.assertTrue(path.is_file(), f"Missing local page: {page}")
+            if fragment:
+                self.assertIn(f'id="{fragment}"', path.read_text(encoding="utf-8"), f"Missing #{fragment} in {page}")
+
     def test_kanso_modal_elements_exist(self):
         """Validate that all interactive Rewove showcase lightbox modal IDs exist."""
         required_modal_ids = [

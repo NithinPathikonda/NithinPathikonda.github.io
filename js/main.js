@@ -78,6 +78,8 @@ function initTheme() {
 function initTypewriter() {
   const typedTextSpan = document.getElementById('typedText');
   if (!typedTextSpan) return;
+  // Keep the static role text for people who prefer less motion
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const roles = [
     'Software Developer (SDE 1) @ HPE',
@@ -132,12 +134,14 @@ function initMobileNav() {
 
   if (mobileToggle && navMenu) {
     mobileToggle.addEventListener('click', () => {
-      navMenu.classList.toggle('active');
+      const isOpen = navMenu.classList.toggle('active');
+      mobileToggle.setAttribute('aria-expanded', String(isOpen));
     });
 
     navLinks.forEach(link => {
       link.addEventListener('click', () => {
         navMenu.classList.remove('active');
+        mobileToggle.setAttribute('aria-expanded', 'false');
       });
     });
   }

@@ -355,6 +355,11 @@ ul {
   align-items: center;
 }
 
+/* Let the columns shrink below the code sample's width on phones */
+.hero-grid > * {
+  min-width: 0;
+}
+
 .hero-badge {
   display: inline-flex;
   align-items: center;
@@ -990,6 +995,7 @@ ul {
 .banner-4 { background: linear-gradient(135deg, #831843 0%, #f43f5e 100%); }
 .banner-5 { background: linear-gradient(135deg, #7c2d12 0%, #f97316 100%); }
 .banner-6 { background: linear-gradient(135deg, #164e63 0%, #06b6d4 100%); }
+.banner-7 { background: linear-gradient(135deg, #7f1d1d 0%, #ef4444 100%); }
 .banner-kanso { background: linear-gradient(135deg, #09090b 0%, #18181b 50%, #000000 100%); border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
 
 .project-category-badge {
@@ -1076,10 +1082,16 @@ ul {
   gap: 6px;
 }
 
+/* Hanging indent keeps long highlights as one sentence instead of two columns */
 .project-highlights div {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  position: relative;
+  padding-left: 22px;
+}
+
+.project-highlights div > i {
+  position: absolute;
+  left: 0;
+  top: 0.3em;
 }
 
 .project-tags {
@@ -1670,6 +1682,7 @@ ul {
 
   .hero-visual {
     margin-top: 20px;
+    width: 100%;
     max-width: 600px;
     margin-left: auto;
     margin-right: auto;
@@ -2049,3 +2062,29 @@ ul {
   }
 }
 
+/* --------------------------------------------------------------------------
+   REDUCED MOTION
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Let the contact card shrink on narrow phones by wrapping the email address */
+.contact-wrapper > *,
+.contact-item > * {
+  min-width: 0;
+}
+
+.contact-value {
+  overflow-wrap: anywhere;
+}
+
+.contact-item > .contact-icon,
+.contact-item > .copy-btn {
+  flex-shrink: 0;
+}
